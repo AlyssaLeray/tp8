@@ -13,24 +13,15 @@ import java.util.Map;
 public class Enseignant extends Personne {
 
     private static final int SEUIL_SOUS_SERVICE = 192;
+
     private List<Intervention> interventionsPlanifiees = new ArrayList<>();
+
     private Map<UE, ServicePrevu> enseignements = new HashMap<>();
 
     public Enseignant(String nom, String email) {
         super(nom, email);
     }
 
-    /**
-     * Calcule le nombre total d'heures prévues pour cet enseignant en "heures
-     * équivalent TD" Pour le calcul : 1 heure
-     * de cours magistral vaut 1,5 h "équivalent TD" 1 heure de TD vaut 1h
-     * "équivalent TD" 1 heure de TP vaut 0,75h
-     * "équivalent TD"
-     *
-     * @return le nombre total d'heures "équivalent TD" prévues pour cet enseignant,
-     *         arrondi à l'entier le plus proche
-     *
-     */
     public int heuresPrevues() {
         float total = 0;
         for (ServicePrevu s : enseignements.values()) {
@@ -39,30 +30,14 @@ public class Enseignant extends Personne {
         return Math.round(total);
     }
 
-    /**
-     * Calcule le nombre total d'heures prévues pour cet enseignant dans l'UE
-     * spécifiée en "heures équivalent TD" Pour
-     * le calcul : 1 heure de cours magistral vaut 1,5 h "équivalent TD" 1 heure de
-     * TD vaut 1h "équivalent TD" 1 heure
-     * de TP vaut 0,75h "équivalent TD"
-     *
-     * @param ue l'UE concernée
-     * @return le nombre total d'heures "équivalent TD" prévues pour cet enseignant,
-     *         arrondi à l'entier le plus proche
-     *
-     */
     public int heuresPrevuesPourUE(UE ue) {
-
+        ServicePrevu s = enseignements.get(ue);
+        if (s == null) {
+            return 0;
+        }
+        return Math.round(s.volumeCM * 1.5f + s.volumeTD + s.volumeTP * 0.75f);
     }
 
-    /**
-     * Ajoute un enseignement au service prévu pour cet enseignant
-     *
-     * @param ue       l'UE concernée
-     * @param volumeCM le volume d'heures de cours magistral
-     * @param volumeTD le volume d'heures de TD
-     * @param volumeTP le volume d'heures de TP
-     */
     public void ajouteEnseignement(UE ue, int volumeCM, int volumeTD, int volumeTP) {
         ServicePrevu s = enseignements.get(ue);
         if (s == null) {
@@ -74,4 +49,17 @@ public class Enseignant extends Personne {
         }
     }
 
+    public void ajouteIntervention(Intervention inter) {
+        int prevu = 0;
+        ServicePrevu s = enseignements.get(ue);
+
+    }
+
+    public int ResteAPLanifier(UE ue, TypeIntervention type) {
+
+    }
+
+    public boolean enSousService() {
+        return heuresPrevues() < SEUIL_SOUS_SERVICE;
+    }
 }
