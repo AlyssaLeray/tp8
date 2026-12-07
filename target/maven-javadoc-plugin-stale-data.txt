@@ -1,0 +1,44 @@
+-J-Duser.language=
+-J-Duser.country=
+@options
+@packages
+-classpath
+'C:/Users/leray/.m2/repository/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar'
+-encoding
+'UTF-8'
+-protected
+--release
+17
+-sourcepath
+'C:/Users/leray/OneDrive/Bureau/isis/génie logiciel/tp8/tp8/src/main/java'
+-author
+-bottom
+'Copyright &#169; 2026. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'C:/Users/leray/OneDrive/Bureau/isis/génie logiciel/tp8/tp8/target/reports/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'ChampollionEnonce 1.0 API'
+-use
+-version
+-windowtitle
+'ChampollionEnonce 1.0 API'
+champollion
+C:\Users\leray\.m2\repository\org\projectlombok\lombok\1.18.38\lombok-1.18.38.jar = 1796224042648
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\src\main\java = 1796648167879
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\target\reports\apidocs\allclasses-index.html = 1796649053872
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\target\reports\apidocs\allpackages-index.html = 1796649053877
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\target\reports\apidocs\element-list = 1796649053758
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\target\reports\apidocs\help-doc.html = 1796649053959
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\target\reports\apidocs\index-all.html = 1796649053908
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\target\reports\apidocs\index.html = 1796649053945
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\target\reports\apidocs\member-search-index.js = 1796649053887
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\target\reports\apidocs\module-search-index.js = 1796649053880
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\target\reports\apidocs\overview-tree.html = 1796649053857
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\target\reports\apidocs\package-search-index.js = 1796649053882
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\target\reports\apidocs\search.html = 1796649053914
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\target\reports\apidocs\tag-search-index.js = 1796649053889
+C:\Users\leray\OneDrive\Bureau\isis\génie logiciel\tp8\tp8\target\reports\apidocs\type-search-index.js = 1796649053884
