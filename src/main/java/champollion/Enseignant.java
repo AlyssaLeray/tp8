@@ -14,9 +14,9 @@ public class Enseignant extends Personne {
 
     private static final int SEUIL_SOUS_SERVICE = 192;
 
-    private List<Intervention> interventionsPlanifiees = new ArrayList<>();
+    public List<Intervention> interventionsPlanifiees = new ArrayList<>();
 
-    private Map<UE, ServicePrevu> enseignements = new HashMap<>();
+    public Map<UE, ServicePrevu> enseignements = new HashMap<>();
 
     public Enseignant(String nom, String email) {
         super(nom, email);
@@ -50,13 +50,38 @@ public class Enseignant extends Personne {
     }
 
     public void ajouteIntervention(Intervention inter) {
-        int prevu = 0;
-        ServicePrevu s = enseignements.get(ue);
-
+        if (resteAPlanifier(inter.matiere, inter.type) < inter.duree) {
+            throw new IllegalArgumentException("Service prévu dépassé pour cette UE et ce type");
+        }
+        inter.intervenant = this;
+        interventionsPlanifiees.add(inter);
+        inter.matiere.seancesPlanifiees.add(inter);
+        inter.lieu.occupations.add(inter);
     }
 
     public int ResteAPLanifier(UE ue, TypeIntervention type) {
-
+        int prevu = 0;
+        int planifie = 0;
+        ServicePrevu s = enseignements.get(ue);
+        if (s != 0) {
+            switch (type) {
+                case CM:
+                    prevu = s.volumeCM;
+                    break;
+                case TD:
+                    prevu = s.volumeTD;
+                    break;
+                default:
+                    prevu = s.volumeTP;
+                    break;
+            }
+        }
+        for (Intervention i : interventionsPlanifiees) {
+            if (i.matiere == ue && i.type == type) {
+                planifie += i.duree;
+            }
+        }
+        return prevu - planifie;
     }
 
     public boolean enSousService() {
