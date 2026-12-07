@@ -5,11 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Un enseignant est caractérisé par les informations suivantes : son nom, son
- * adresse email, et son service prévu,
- * et son emploi du temps.
- */
 public class Enseignant extends Personne {
 
     private static final int SEUIL_SOUS_SERVICE = 192;
