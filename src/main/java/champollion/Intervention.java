@@ -1,9 +1,11 @@
 package champollion;
 
-import main.Salle;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Date;
 
 public class Intervention {
-    public date Date;
+    public Date debut;
     public int duree;
     public boolean annulee = false;
     private int heureDebut;

@@ -35,7 +35,7 @@ public class Enseignant extends Personne {
         if (s == null) {
             return 0;
         }
-        return Math.round(s.volumeCM * 1.5f + s.volumeTD + s.volumeTP * 0.75f);
+        return Math.round(s.getVolumeCM() * 1.5f + s.getVolumeTD() + s.getVolumeTP()*0.75f);
     }
 
     public void ajouteEnseignement(UE ue, int volumeCM, int volumeTD, int volumeTP) {
@@ -43,14 +43,14 @@ public class Enseignant extends Personne {
         if (s == null) {
             enseignements.put(ue, new ServicePrevu(volumeCM, volumeTD, volumeTP));
         } else {
-            s.volumeCM += volumeCM;
-            s.volumeTD += volumeTD;
-            s.volumeTP += volumeTP;
+            s.setVolumeCM(s.getVolumeCM() + volumeCM);
+            s.setVolumeTD(s.getVolumeTD() + volumeTD);
+            s.setVolumeTP(s.getVolumeTP() + volumeTP);
         }
     }
 
     public void ajouteIntervention(Intervention inter) {
-        if (resteAPlanifier(inter.matiere, inter.type) < inter.duree) {
+        if (ResteAPLanifier(inter.matiere, inter.type) < inter.duree) {
             throw new IllegalArgumentException("Service prévu dépassé pour cette UE et ce type");
         }
         inter.intervenant = this;
@@ -63,16 +63,16 @@ public class Enseignant extends Personne {
         int prevu = 0;
         int planifie = 0;
         ServicePrevu s = enseignements.get(ue);
-        if (s != 0) {
+        if (s!=null) {
             switch (type) {
                 case CM:
-                    prevu = s.volumeCM;
+                    prevu = s.getVolumeCM();
                     break;
                 case TD:
-                    prevu = s.volumeTD;
+                    prevu = s.getVolumeTD();
                     break;
                 default:
-                    prevu = s.volumeTP;
+                    prevu = s.getVolumeTP();
                     break;
             }
         }

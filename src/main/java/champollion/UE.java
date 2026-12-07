@@ -16,6 +16,9 @@ public class UE {
         this.heuresTD = heuresTD;
         this.heuresTP = heuresTP;
     }
+    public UE(String intitule){
+        myIntitule = intitule;
+    }
 
     public String getIntitule() {
         return myIntitule;

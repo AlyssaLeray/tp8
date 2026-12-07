@@ -1,4 +1,7 @@
+package champollion ;
+
 import java.util.ArrayList;
+import java.util.List;
 
 public class Salle {
     public String intitule;
